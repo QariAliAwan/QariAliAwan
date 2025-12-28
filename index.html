@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qari Muhammad Ali Awan | Online Quran Classes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif
+        }
+
+        body {
+            background: #020617;
+            color: #fff;
+        }
+
+        /* Animated BG */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(120deg, #020617, #0f172a, #020617);
+            z-index: -1;
+            animation: bg 8s infinite alternate;
+        }
+
+        @keyframes bg {
+            from {
+                filter: brightness(1)
+            }
+
+            to {
+                filter: brightness(1.2)
+            }
+        }
+
+        /* Loader Wrapper */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        /* Loader Content */
+        .loader-box {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(.9)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 6px solid #1e293b;
+            border-top: 6px solid #22c55e;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .loader-box h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .loader-box p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .othertext {
+            color: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(2, 6, 23, .8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            z-index: 100;
+        }
+
+        nav h1 {
+            font-size: 18px
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px
+        }
+
+        .nav-links a:hover {
+            color: #22c55e;
+            text-shadow: 0 0 5px #22c55e;
+        }
+
+        .menu {
+            display: none;
+            font-size: 22px;
+            cursor: pointer
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h2 {
+            font-size: 34px;
+            margin-bottom: 10px
+        }
+
+        .hero p {
+            max-width: 500px;
+            margin: auto;
+            color: #cbd5e1
+        }
+
+        .btn {
+            position: relative;
+            /* top: 20px; */
+            margin-top: 20px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            background: #22c55e;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 0 10px #22c55e;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #22c55e;
+        }
+
+        .btn1 {
+            position: relative;
+            top: 25px;
+            margin-top: 20px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            background: #22c55e;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 0 10px #22c55e;
+            text-decoration: none;
+        }
+
+        .btn1:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #22c55e;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 20px;
+            text-align: center
+        }
+
+        section h3 {
+            font-size: 28px;
+            margin-bottom: 30px
+        }
+
+        /* Classes Grid */
+        .classes {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .class-card {
+            background: #020617;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, .6);
+            animation: fadeUp .8s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .class-card video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .class-title {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .lock {
+            color: #f87171;
+            font-size: 13px
+        }
+
+        /* Pricing */
+        .price {
+            font-size: 24px;
+            color: #22c55e
+        }
+
+        /* Footer */
+        footer {
+            background: #020617;
+            padding: 20px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* Mobile */
+        @media(max-width:992px) {
+            .classes {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:600px) {
+            .classes {
+                grid-template-columns: 1fr
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: #020617;
+                width: 200px;
+                flex-direction: column;
+                padding: 20px;
+                display: none;
+            }
+
+            .nav-links.show {
+                display: flex
+            }
+
+            .menu {
+                display: block
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+        <div class="loader-box">
+            <div class="spinner"></div>
+            <h2>Qari Muhammad Ali Awan</h2>
+            <p>Loading Quran Classes...</p>
+        </div>
+    </div>
+
+    <nav>
+        <h1>Qari Muhammad Ali Awan</h1>
+        <div class="menu" onclick="toggleMenu()">☰</div>
+        <div class="nav-links" id="nav">
+            <a href="#home">Home</a>
+            <a href="#classes">Classes</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero" id="home">
+        <div>
+            <h2>Learn Quran Online</h2>
+            <p>One to One Online Quran Classes for Kids & Adults. <span class="othertext">First class is FREE.</span>
+            </p>
+            <a href="https://wa.me/923454006622?text=Hello%20I%20Want%20To%20Learn%20Quran.%20Please%20Give%20Me%20The%20Access%20Of%20Class%20(2).%20I%20Will%20Pay%20(10$)."
+                class="btn1">Unlock Paid Class (10$)</a>
+        </div>
+    </div>
+
+    <section id="classes">
+        <h3>Quran Classes</h3>
+
+        <div class="classes">
+
+            <!-- CLASS 1 FREE -->
+            <div class="class-card">
+                <video controls>
+                    <source src="class1-free.mp4" type="video/mp4">
+                </video>
+                <p class="class-title">Class 1 – Free Trial</p>
+            </div>
+
+            <!-- PAID CLASSES -->
+            <!-- Classes 2–30 -->
+            <!-- COPY STRUCTURE AUTO -->
+            <script>
+                for (let i = 2; i <= 28; i++) {
+                    document.write(`
+<div class="class-card">
+<video disabled></video>
+<p class="class-title">Class ${i} – Paid</p>
+<p class="lock">🔒 Unlock for $10</p>
+</div>
+`);
+                }
+            </script>
+
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h3>Pricing</h3>
+        <p class="price">$10 per class</p>
+        <a href="https://wa.me/923454006622?text=Hello%20I%20Want%20To%20Learn%20Quran.%20Please%20Give%20Me%20The%20Access%20Of%20Class%20(2).%20I%20Will%20Pay%20(10$)."
+            class="btn1">Pay & Unlock</a>
+    </section>
+
+    <section id="contact">
+        <h3>Contact</h3>
+        <p>WhatsApp for Free Trial Class</p>
+        <a href="https://wa.me/923454006622?" class="btn1">Contact</a>
+    </section>
+
+    <footer>
+        © 2025 Qari Muhammad Ali Awan | Online Quran Classes
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav").classList.toggle("show");
+        }
+    </script>
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("loader").style.display = "none";
+            }, 1500); // loader time (1.5 sec)
+        });
+    </script>
+
+</body>
+
+</html>
